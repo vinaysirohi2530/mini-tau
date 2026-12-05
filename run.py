@@ -84,6 +84,8 @@ def main():
 
             status = "PASS" if result["reward"] == 1.0 else "FAIL"
             detail = "" if status == "PASS" else f"  db_ok={result.get('db_ok')} info_ok={result.get('info_ok')} {result.get('reason', '')}"
+            if simulation["termination"] == "error":
+                detail += f"\n       {simulation['trace'][-1]['content'][:300]}"
             print(f"[{status}] {task['id']:<30} trial {trial + 1}{detail}")
 
             runs.append({
