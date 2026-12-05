@@ -125,3 +125,7 @@ Before attributing a failure to the agent, check that the task is solvable:
 Each component maps to a part of τ²-bench (see the table above). τ²-bench adds many more tasks per domain, richer databases, an LLM judge for required information, multiple domains, voice, and many robustness fixes.
 
 τ²-bench is developed by Sierra Research and released under the MIT license. mini-tau is an independent, simplified reimplementation for educational purposes and contains no τ²-bench code.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
