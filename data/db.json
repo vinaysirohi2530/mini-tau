@@ -1,0 +1,50 @@
+{
+  "users": {
+    "u_alice": {
+      "name": "Alice Chen",
+      "email": "alice@example.com",
+      "zip": "10001",
+      "orders": ["o_1001", "o_1002"]
+    },
+    "u_bob": {
+      "name": "Bob Kumar",
+      "email": "bob@example.com",
+      "zip": "94105",
+      "orders": ["o_2001"]
+    }
+  },
+  "products": {
+    "p_tshirt": {
+      "name": "T-Shirt",
+      "variants": {
+        "i_ts_blue_m": {"color": "blue", "size": "M", "price": 20, "available": true},
+        "i_ts_red_m":  {"color": "red",  "size": "M", "price": 20, "available": true},
+        "i_ts_red_l":  {"color": "red",  "size": "L", "price": 22, "available": false}
+      }
+    },
+    "p_mug": {
+      "name": "Coffee Mug",
+      "variants": {
+        "i_mug_white": {"color": "white", "price": 10, "available": true},
+        "i_mug_black": {"color": "black", "price": 12, "available": true}
+      }
+    }
+  },
+  "orders": {
+    "o_1001": {
+      "user_id": "u_alice",
+      "status": "delivered",
+      "items": [{"product_id": "p_tshirt", "item_id": "i_ts_blue_m"}]
+    },
+    "o_1002": {
+      "user_id": "u_alice",
+      "status": "pending",
+      "items": [{"product_id": "p_mug", "item_id": "i_mug_white"}]
+    },
+    "o_2001": {
+      "user_id": "u_bob",
+      "status": "delivered",
+      "items": [{"product_id": "p_mug", "item_id": "i_mug_black"}]
+    }
+  }
+}

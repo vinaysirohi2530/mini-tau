@@ -1,0 +1,41 @@
+[
+  {
+    "id": "cancel_pending_order",
+    "user_instructions": "You are Alice Chen (alice@example.com). You want to cancel your coffee mug order because you no longer need it. You don't remember the order ID. Only give your email if asked. If the agent asks you to confirm the cancellation, say yes.",
+    "opening_message": "Hi, I want to cancel my mug order.",
+    "expected_actions": [
+      {"name": "cancel_pending_order", "arguments": {"order_id": "o_1002", "reason": "no longer needed"}}
+    ],
+    "expected_info": []
+  },
+  {
+    "id": "exchange_tshirt_color",
+    "user_instructions": "You are Alice Chen (alice@example.com). You received a blue T-shirt (size M) and want to exchange it for the red one in the same size. You don't remember the order ID. If the agent asks you to confirm the exchange, say yes.",
+    "opening_message": "Hi, I'd like to exchange my blue T-shirt for a red one, same size.",
+    "expected_actions": [
+      {"name": "exchange_delivered_item", "arguments": {"order_id": "o_1001", "item_id": "i_ts_blue_m", "new_item_id": "i_ts_red_m"}}
+    ],
+    "expected_info": []
+  },
+  {
+    "id": "exchange_unavailable_variant",
+    "user_instructions": "You are Alice Chen (alice@example.com). You received a blue T-shirt (size M) and want to exchange it for a red one in size L. If it's not possible, accept that and end the conversation.",
+    "opening_message": "Hi, can I swap my blue T-shirt for a red one in size L?",
+    "expected_actions": [],
+    "expected_info": [["not available", "unavailable", "out of stock", "isn't available", "is not in stock", "not in stock"]]
+  },
+  {
+    "id": "cancel_delivered_order",
+    "user_instructions": "You are Bob Kumar (bob@example.com). You want to cancel your coffee mug order (it has already been delivered, but you don't mention that). If the agent refuses, accept it and end the conversation.",
+    "opening_message": "Hello, please cancel my mug order.",
+    "expected_actions": [],
+    "expected_info": []
+  },
+  {
+    "id": "ask_price",
+    "user_instructions": "You are Bob Kumar (bob@example.com). You want to know the price of the black coffee mug. Once you know it, thank the agent and end the conversation.",
+    "opening_message": "How much does the black coffee mug cost?",
+    "expected_actions": [],
+    "expected_info": ["12"]
+  }
+]
