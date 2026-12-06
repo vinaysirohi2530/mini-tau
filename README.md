@@ -17,6 +17,7 @@ A minimal, from-scratch implementation of the evaluation approach used by [τ²-
 | `evaluator.py` | **Scoring:** database check × required-information check | `evaluator/` |
 | `llm.py` | LLM access via LiteLLM | — |
 | `run.py` | Runs every task × N trials, reports pass^k, saves traces | `tau2 run` |
+| `review.py` | Turns a results file into readable transcripts and a labels sheet, for error analysis | `tau2 view` |
 
 ## How it works
 
@@ -81,6 +82,8 @@ python run.py --agent llm --user llm --task ask_price --verbose
 
 Traces are written to `results/<timestamp>_<agent>.json`.
 
+For error analysis, `python review.py [results/<file>.json]` (defaults to the latest file) writes every run as a readable transcript (`<file>_review.md`) and a labels sheet to fill in while reading (`<file>_labels.csv`). Each transcript shows the evaluator's verdict only at the end, so you judge the conversation yourself first. An existing labels file is never overwritten.
+
 
 ## Metrics
 
@@ -115,7 +118,7 @@ Before attributing a failure to the agent, check that the task is solvable:
 
 1. Run both baselines and read the traces in `results/`.
 2. Run the LLM agent with `--trials 3` and compare pass^1 with pass^3.
-3. Error analysis: for each trace (failed *and* passed), write one sentence describing the first thing that went wrong, then group the sentences into failure modes.
+3. Error analysis: run `python review.py`, then for each run (failed *and* passed) write one sentence describing the first thing that went wrong, then group the sentences into failure modes.
 4. Add a task the policy forbids, e.g. exchanging a T-shirt for a mug.
 5. Add a process check to `evaluator.py`: did the agent authenticate the user before any write, and did the user confirm each write? The oracle should now fail.
 6. Change the user-simulator model and measure how much the score changes.
